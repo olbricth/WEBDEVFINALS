@@ -1,6 +1,9 @@
 import React from 'react';
+import { useAuth } from '../context/AuthContext'; // ✅ import context
 
 export default function Header({ sidebarOpen, toggleSidebar }) {
+  const { logout } = useAuth(); // ✅ get logout function
+
   const styles = {
     header: {
       padding: '24px 30px',
@@ -83,6 +86,16 @@ export default function Header({ sidebarOpen, toggleSidebar }) {
       fontSize: '13px',
       letterSpacing: '0.4px',
     },
+    logoutBtn: {
+      padding: '8px 14px',
+      backgroundColor: '#ef4444',
+      color: '#fff',
+      border: 'none',
+      borderRadius: '6px',
+      cursor: 'pointer',
+      fontSize: '14px',
+      fontWeight: 500,
+    },
   };
 
   return (
@@ -107,6 +120,7 @@ export default function Header({ sidebarOpen, toggleSidebar }) {
           <span style={styles.badge}>3</span>
         </div>
         <div style={styles.avatar}>OG</div>
+        <button style={styles.logoutBtn} onClick={logout}>Logout</button>
       </div>
     </header>
   );
