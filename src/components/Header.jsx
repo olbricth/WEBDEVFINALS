@@ -1,4 +1,8 @@
+import { useAuth } from "../context/AuthContext"
+
 export default function Header({ toggleSidebar }) {
+  const { logout } = useAuth()   // ✅ get logout function from context
+
   return (
     <>
       <header className="header">
@@ -47,6 +51,9 @@ export default function Header({ toggleSidebar }) {
           </div>
 
           <div className="avatar">OG</div>
+
+          {/* ✅ Logout button beside OG */}
+          <button className="logout-btn" onClick={logout}>Logout</button>
         </div>
       </header>
 
@@ -133,6 +140,19 @@ export default function Header({ toggleSidebar }) {
             display: flex;
             align-items: center;
             justify-content: center;
+          }
+          .logout-btn {
+            padding: 8px 14px;
+            background-color: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+          }
+          .logout-btn:hover {
+            opacity: 0.9;
           }
         `}
       </style>

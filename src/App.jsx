@@ -1,27 +1,38 @@
-import { useState } from 'react'
-import Sidebar from './components/Sidebar'
-import Header from './components/Header'
-import Dashboard from './pages/Dashboard'
-import Home from './pages/Home'
-import Products from './pages/Products'
+import React, { useState } from "react"
+import Sidebar from "./components/Sidebar"
+import Header from "./components/Header"
+import Dashboard from "./pages/Dashboard"
+import Home from "./pages/Home"
+import Products from "./pages/Products"
+import Login from "./pages/Login"
+import Register from "./pages/Register"
+import { useAuth } from "./context/AuthContext"
 
 export default function App() {
-  // Dashboard shows first by default
-  const [selectedPage, setSelectedPage] = useState('Dashboard')
+  const { token } = useAuth()
+  const [selectedPage, setSelectedPage] = useState("Dashboard")
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [showRegister, setShowRegister] = useState(false)
+
+  if (!token) {
+    return showRegister ? (
+      <Register onRegisterSuccess={() => setShowRegister(false)} />
+    ) : (
+      <Login onSwitchToRegister={() => setShowRegister(true)} />
+    )
+  }
 
   return (
     <div className="app">
       {sidebarOpen && (
         <Sidebar selectedPage={selectedPage} setSelectedPage={setSelectedPage} />
       )}
-
       <div className="main">
         <Header toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
         <main className="content">
-          {selectedPage === 'Dashboard' && <Dashboard />}
-          {selectedPage === 'Home' && <Home />}
-          {selectedPage === 'Products' && <Products />}
+          {selectedPage === "Dashboard" && <Dashboard />}
+          {selectedPage === "Home" && <Home />}
+          {selectedPage === "Products" && <Products />}
         </main>
       </div>
 
