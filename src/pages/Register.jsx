@@ -1,71 +1,109 @@
-import { useState } from "react"
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
-export default function Register({ onRegisterSuccess }) {
-  const [username, setUsername] = useState("")
-  const [password, setPassword] = useState("")
+export default function Register() {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
   function handleSubmit(e) {
-    e.preventDefault()
-    // For now, just save credentials in localStorage
-    localStorage.setItem("registeredUser", JSON.stringify({ username, password }))
-    alert("Registration successful! Please log in.")
-    onRegisterSuccess()
+    e.preventDefault();
+
+    // Save user in localStorage
+    const newUser = { username, password };
+    localStorage.setItem("registeredUser", JSON.stringify(newUser));
+
+    alert("Registration successful! Please log in.");
+    navigate("/login");
   }
 
   return (
-    <div className="register-page">
-      <form className="register-form" onSubmit={handleSubmit}>
-        <h2>Create Account</h2>
+    <div style={styles.page}>
+      <form style={styles.form} onSubmit={handleSubmit}>
+        <h2 style={styles.title}>Create Rizentra Account</h2>
+        <p style={styles.sub}>Start selling rice with ease</p>
+
+        <label style={styles.label}>Username</label>
         <input
+          style={styles.input}
           type="text"
-          placeholder="Username"
+          placeholder="Enter username"
           value={username}
           onChange={e => setUsername(e.target.value)}
         />
+
+        <label style={styles.label}>Password</label>
         <input
+          style={styles.input}
           type="password"
-          placeholder="Password"
+          placeholder="Enter password"
           value={password}
           onChange={e => setPassword(e.target.value)}
         />
-        <button type="submit">Register</button>
-      </form>
 
-      <style>
-        {`
-          .register-page {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #9333ea, #3b82f6);
-            font-family: sans-serif;
-          }
-          .register-form {
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 300px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-          }
-          .register-form input {
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-          }
-          .register-form button {
-            padding: 10px;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-          }
-        `}
-      </style>
+        <button type="submit" style={styles.buttonPrimary}>Register</button>
+        <Link to="/login" style={styles.link}>Back to Login</Link>
+      </form>
     </div>
-  )
+  );
 }
+
+const styles = {
+  page: {
+    minHeight: "100vh",
+    backgroundColor: "#ECE2CB",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "30px",
+  },
+  form: {
+    width: "100%",
+    maxWidth: "400px",
+    backgroundColor: "#ffffff",
+    borderRadius: "14px",
+    padding: "32px",
+    boxShadow: "0 10px 30px rgba(2, 6, 23, 0.1)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "14px",
+  },
+  title: {
+    margin: 0,
+    fontSize: "22px",
+    fontWeight: "700",
+    textAlign: "center",
+    color: "#0f172a",
+  },
+  sub: {
+    margin: "0 0 20px",
+    fontSize: "14px",
+    textAlign: "center",
+    color: "#64748b",
+  },
+  label: { fontSize: "14px", fontWeight: "500", color: "#334155" },
+  input: {
+    padding: "12px",
+    borderRadius: "8px",
+    border: "1px solid #cbd5e1",
+    fontSize: "14px",
+    backgroundColor: "#f8fafc",
+  },
+  buttonPrimary: {
+    padding: "12px",
+    backgroundColor: "#166534",
+    color: "#fff",
+    border: "none",
+    borderRadius: "8px",
+    fontWeight: "600",
+    cursor: "pointer",
+    fontSize: "15px",
+  },
+  link: {
+    textAlign: "center",
+    color: "#166534",
+    fontWeight: "600",
+    textDecoration: "none",
+    marginTop: "10px",
+  },
+};
