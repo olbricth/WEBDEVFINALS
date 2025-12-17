@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rice Stock List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Page Title -->
+    <h1 class="page-header">Rice Stock List</h1>
+
+    <!-- Top Row -->
+    <div class="top-row">
+
+        <!-- Search -->
+        <form class="search-form" th:action="@{/stocks}" method="get">
+            <input type="text" name="search"
+                   placeholder="Search rice..."
+                   th:value="${param.search}">
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Add Stock -->
+        <a class="add-btn" th:href="@{/stocks/add}">+ Add New Stock</a>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>Stock ID</th>
+                <th>Rice Name</th>
+                <th>Rice Type</th>
+                <th>Price / Kilo</th>
+                <th>Quantity in Stock</th>
+                <th>Supplier</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <!-- Loop through stock list -->
+            <tr th:each="stock : ${stocks}">
+                <td th:text="${stock.stockId}"></td>
+                <td th:text="${stock.product.productName}"></td>
+                <td th:text="${stock.product.productType}"></td>
+                <td th:text="${stock.product.pricePerKilo}"></td>
+                <td th:text="${stock.quantityInStock}"></td>
+                <td th:text="${stock.supplier.supplierName}"></td>
+                <td th:text="${stock.supplier.contactNumber}"></td>
+
+                <td class="action-links">
+                    <a th:href="@{/stocks/edit/{id}(id=${stock.stockId})}"
+                       class="btn edit">Edit</a>
+
+                    <a th:href="@{/stocks/delete/{id}(id=${stock.stockId})}"
+                       class="btn delete"
+                       onclick="return confirm('Are you sure?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            <!-- Empty message -->
+            <tr th:if="${#lists.isEmpty(stocks)}">
+                <td colspan="8">No rice stock found.</td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Logout -->
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+
+</div>
+</body>
+</html>

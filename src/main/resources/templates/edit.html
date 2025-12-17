@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Rice Stock</title>
+    <link rel="stylesheet" href="/css/edit.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="'Edit ' + ${stockDTO.productName}">Edit Rice Stock</h1>
+
+    <form th:action="@{/stocks/update/{id}(id=${stockId})}"
+          th:object="${stockDTO}"
+          method="post">
+
+        <!-- Product Name -->
+        <label for="productName">Rice Name:</label>
+        <input type="text" id="productName" th:field="*{productName}" />
+        <div class="error"
+             th:if="${#fields.hasErrors('productName')}"
+             th:errors="*{productName}"></div>
+
+        <!-- Product Type -->
+        <label for="productType">Rice Type:</label>
+        <input type="text" id="productType" th:field="*{productType}" />
+        <div class="error"
+             th:if="${#fields.hasErrors('productType')}"
+             th:errors="*{productType}"></div>
+
+        <!-- Price -->
+        <label for="pricePerKilo">Price per Kilo:</label>
+        <input type="number" step="0.01" id="pricePerKilo" th:field="*{pricePerKilo}" />
+        <div class="error"
+             th:if="${#fields.hasErrors('pricePerKilo')}"
+             th:errors="*{pricePerKilo}"></div>
+
+        <!-- Quantity -->
+        <label for="quantityInStock">Quantity in Stock (kg):</label>
+        <input type="number" id="quantityInStock" th:field="*{quantityInStock}" />
+        <div class="error"
+             th:if="${#fields.hasErrors('quantityInStock')}"
+             th:errors="*{quantityInStock}"></div>
+
+        <!-- Supplier -->
+        <label for="supplierId">Supplier:</label>
+        <select id="supplierId" th:field="*{supplierId}">
+            <option value="">-- Select Supplier --</option>
+            <option th:each="supplier : ${suppliers}"
+                    th:value="${supplier.supplierId}"
+                    th:text="${supplier.supplierName}">
+            </option>
+        </select>
+        <div class="error"
+             th:if="${#fields.hasErrors('supplierId')}"
+             th:errors="*{supplierId}"></div>
+
+        <!-- Buttons -->
+        <div id="form-buttons-area">
+            <input type="submit" value="Update Stock">
+            <a th:href="@{/stocks/edit-empty(id=${stockId})}" class="button">Reset</a>
+            <a th:href="@{/stocks}" class="back">Back to Stock List</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
