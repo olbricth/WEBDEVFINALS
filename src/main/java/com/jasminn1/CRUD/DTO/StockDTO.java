@@ -5,29 +5,29 @@ import jakarta.validation.constraints.*;
 public class StockDTO {
 
     @NotNull(message = "Product is required")
-    private Long productId;
+    private Integer productId;
 
     @NotNull(message = "Supplier is required")
-    private Long supplierId;
+    private Integer supplierId;
 
     @NotNull(message = "Quantity is required")
     @Min(value = 0, message = "Quantity cannot be negative")
     private Integer quantityInStock;
 
     // Getters & Setters
-    public Long getProductId() {
+    public Integer getProductId() {
         return productId;
     }
 
-    public void setProductId(Long productId) {
+    public void setProductId(Integer productId) {
         this.productId = productId;
     }
 
-    public Long getSupplierId() {
+    public Integer getSupplierId() {
         return supplierId;
     }
 
-    public void setSupplierId(Long supplierId) {
+    public void setSupplierId(Integer supplierId) {
         this.supplierId = supplierId;
     }
 

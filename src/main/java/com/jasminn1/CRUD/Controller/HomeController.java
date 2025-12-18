@@ -21,9 +21,7 @@ public class HomeController {
         this.productService = productService;
     }
 
-    /* =========================
-       HOME + SEARCH PRODUCTS
-       ========================= */
+
     @GetMapping
     public String index(
             @RequestParam(value = "search", required = false) String search,
@@ -42,18 +40,14 @@ public class HomeController {
         return "index";
     }
 
-    /* =========================
-       ADD PRODUCT FORM
-       ========================= */
+
     @GetMapping("/add")
     public String addForm(Model model) {
         model.addAttribute("productDTO", new ProductDTO());
         return "new";
     }
 
-    /* =========================
-       SAVE PRODUCT
-       ========================= */
+
     @PostMapping("/save")
     public String saveProduct(
             @Valid @ModelAttribute("productDTO") ProductDTO productDTO,
@@ -64,20 +58,16 @@ public class HomeController {
         return "redirect:/";
     }
 
-    /* =========================
-       DELETE PRODUCT
-       ========================= */
+
     @GetMapping("/delete/{id}")
-    public String deleteProduct(@PathVariable Long id) {
+    public String deleteProduct(@PathVariable Integer id) {
         productService.delete(id);
         return "redirect:/";
     }
 
-    /* =========================
-       EDIT PRODUCT FORM
-       ========================= */
+
     @GetMapping("/edit/{id}")
-    public String editProduct(@PathVariable Long id, Model model) {
+    public String editProduct(@PathVariable Integer id, Model model) {
 
         Product product = productService.findById(id);
 
@@ -92,12 +82,10 @@ public class HomeController {
         return "edit";
     }
 
-    /* =========================
-       UPDATE PRODUCT
-       ========================= */
+
     @PostMapping("/update/{id}")
     public String updateProduct(
-            @PathVariable Long id,
+            @PathVariable Integer id,
             @Valid @ModelAttribute("productDTO") ProductDTO productDTO,
             BindingResult result,
             Model model

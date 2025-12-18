@@ -1,28 +1,28 @@
-package com.jasminn1.CRUD.Tester;
+//package com.jasminn1.CRUD.Tester;
 
 
 
-import com.jasminn1.CRUD.Class.Product;
-import com.jasminn1.CRUD.Repository.ProductRepository;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
+//import com.jasminn1.CRUD.Class.Product;
+//import com.jasminn1.CRUD.Repository.ProductRepository;
+//import org.springframework.boot.CommandLineRunner;
+//import org.springframework.stereotype.Component;
 
 
-@Component
-public class DbTester implements CommandLineRunner {
+//@Component
+//public class DbTester implements CommandLineRunner {
 
 
-    private final ProductRepository productRepository;
+ //   private final ProductRepository productRepository;
 
 
-    public DbTester(ProductRepository carRepository) {
-        this.productRepository = productRepository;
-    }
+   // public DbTester(ProductRepository carRepository) {
+    //    this.productRepository = productRepository;
+  //  }
 
 
-    @Override
-    public void run(String... args) throws Exception {
-        Product car = new Product();
+  //  @Override
+  //  public void run(String... args) throws Exception {
+   //     Product car = new Product();
         //      car.setMake("Toyota");
         //       car.setModel("Vios");
         //      car.setYear(2020);
@@ -34,10 +34,10 @@ public class DbTester implements CommandLineRunner {
         // carRepository.save(car);
 
 
-        productRepository.findAll().forEach(carRow -> {
-            System.out.println(carRow.getMake() + " " + carRow.getMake() + " " + carRow.getColor());
-        });
+      //  productRepository.findAll().forEach(carRow -> {
+      //      System.out.println(carRow.getMake() + " " + carRow.getMake() + " " + carRow.getColor());
+      //  });
 
 
-    }
-}
+  //  }
+//}

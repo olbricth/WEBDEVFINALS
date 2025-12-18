@@ -1,80 +1,47 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <link rel="stylesheet" href="/css/form.css">
-    <title>Add Rice Stock</title>
+    <title>Add Product</title>
     <meta charset="UTF-8">
 </head>
 <body>
 
-<div class="container">
-    <h1>Add New Rice Stock</h1>
+<h1>Add New Product</h1>
 
-    <!-- Stock form -->
-    <form th:action="@{/stocks/save}"
-          th:object="${stockDTO}"
-          method="post"
-          class="stock-form">
+<form th:action="@{/save}" th:object="${productDTO}" method="post">
 
-        <!-- Rice Name -->
-        <label>Rice Name:</label>
-        <input type="text"
-               th:field="*{productName}"
-               placeholder="e.g., Jasmine Rice"/>
-        <div class="error"
-             th:if="${#fields.hasErrors('productName')}"
-             th:errors="*{productName}"></div>
+    <div>
+        <label>Product Name:</label><br>
+        <input type="text" name="productName" th:field="*{productName}" required>
+        <span th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></span>
+    </div>
 
-        <!-- Rice Type -->
-        <label>Rice Type:</label>
-        <input type="text"
-               th:field="*{productType}"
-               placeholder="e.g., White, Brown"/>
-        <div class="error"
-             th:if="${#fields.hasErrors('productType')}"
-             th:errors="*{productType}"></div>
+    <br>
 
-        <!-- Price -->
-        <label>Price per Kilo:</label>
-        <input type="number"
-               step="0.01"
-               th:field="*{pricePerKilo}"
-               placeholder="e.g., 45.50"/>
-        <div class="error"
-             th:if="${#fields.hasErrors('pricePerKilo')}"
-             th:errors="*{pricePerKilo}"></div>
+    <div>
+        <label>Product Type:</label><br>
+        <input type="text" name="productType" th:field="*{productType}" required>
+        <span th:if="${#fields.hasErrors('productType')}" th:errors="*{productType}"></span>
+    </div>
 
-        <!-- Quantity -->
-        <label>Quantity in Stock (kg):</label>
-        <input type="number"
-               th:field="*{quantityInStock}"
-               placeholder="e.g., 100"/>
-        <div class="error"
-             th:if="${#fields.hasErrors('quantityInStock')}"
-             th:errors="*{quantityInStock}"></div>
+    <br>
 
-        <!-- Supplier -->
-        <label>Supplier:</label>
-        <select th:field="*{supplierId}">
-            <option value="">-- Select Supplier --</option>
-            <option th:each="supplier : ${suppliers}"
-                    th:value="${supplier.supplierId}"
-                    th:text="${supplier.supplierName}">
-            </option>
-        </select>
-        <div class="error"
-             th:if="${#fields.hasErrors('supplierId')}"
-             th:errors="*{supplierId}"></div>
+    <div>
+        <label>Price per Kilo:</label><br>
+        <input type="number" step="0.01" name="pricePerKilo" th:field="*{pricePerKilo}" required>
+        <span th:if="${#fields.hasErrors('pricePerKilo')}" th:errors="*{pricePerKilo}"></span>
+    </div>
 
-        <button type="submit" class="add-button">
-            Add Stock
-        </button>
-    </form>
+    <br>
 
-    <a th:href="@{/stocks}" class="back-link">
-        Back to Stock List
-    </a>
-</div>
+    <div>
+        <button type="submit">Add Product</button>
+    </div>
+
+</form>
+
+<br>
+<a href="/">Back to Product List</a>
 
 </body>
 </html>

@@ -39,12 +39,12 @@ public class StockService {
     /* =========================
        GET STOCK BY ID
        ========================= */
-    public Stock findById(Long id) {
+    public Stock findById(Integer id) {
         return stockRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Stock", id));
     }
 
-    public boolean existsById(Long id) {
+    public boolean existsById(Integer id) {
         return stockRepository.existsById(id);
     }
 
@@ -69,7 +69,7 @@ public class StockService {
     /* =========================
        UPDATE STOCK
        ========================= */
-    public Stock update(Long id, StockDTO dto) {
+    public Stock update(Integer id, StockDTO dto) {
         Stock stock = findById(id);
 
         if (dto.getProductId() != null) {
@@ -94,7 +94,7 @@ public class StockService {
     /* =========================
        DELETE STOCK
        ========================= */
-    public void delete(Long id) {
+    public void delete(Integer id) {
         Stock stock = findById(id);
         stockRepository.delete(stock);
     }

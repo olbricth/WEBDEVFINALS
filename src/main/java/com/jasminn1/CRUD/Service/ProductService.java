@@ -32,7 +32,7 @@ public class ProductService {
     }
 
 
-    public Product update(Long id, ProductDTO dto) {
+    public Product update(Integer id, ProductDTO dto) {
         Product product = findById(id); // reuse findById
         product.setProductName(dto.getProductName());
         product.setProductType(dto.getProductType());
@@ -41,12 +41,12 @@ public class ProductService {
     }
 
 
-    public void delete(Long id) {
+    public void delete(Integer id) {
         productRepository.deleteById(id);
     }
 
 
-    public Product findById(Long id) {
+    public Product findById(Integer id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product", id));
     }
